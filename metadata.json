@@ -1,0 +1,8 @@
+{
+  "name": "SiWali — Administrasi Wali Kelas",
+  "description": "Aplikasi web administrasi wali kelas modern untuk mengelola data siswa, absensi harian, rekap absensi, catatan perkembangan, pelanggaran & pembinaan, prestasi, nilai, jadwal pelajaran, laporan PDF/Excel, serta backup data online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

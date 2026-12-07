@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "User Workspace",
+      "description": "Private root workspace document for each authenticated homeroom teacher.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the teacher."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Verified email address of the teacher."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Display name of the teacher."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["ownerId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "SchoolSettings": {
+      "title": "School Settings",
+      "description": "Customizable school identity, class metadata, academic period, logo, and theme preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "schoolNpsn": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "schoolAddress": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "schoolPhone": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "schoolEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "cityName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "principalName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "principalNip": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "logoUrl": { "type": "string", "minLength": 0, "maxLength": 60000 },
+        "level": {
+          "type": "string",
+          "enum": ["PAUD", "TK", "SD", "SMP", "SMA", "SMK"],
+          "maxLength": 10
+        },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "teacherNip": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "semester": {
+          "type": "string",
+          "enum": ["Ganjil", "Genap"],
+          "maxLength": 10
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}/[0-9]{4}$"
+        },
+        "themeAccent": {
+          "type": "string",
+          "enum": ["navy", "emerald", "slate", "indigo", "teal", "amber"],
+          "maxLength": 20
+        },
+        "colorMode": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "schoolName",
+        "schoolNpsn",
+        "schoolAddress",
+        "schoolPhone",
+        "schoolEmail",
+        "cityName",
+        "principalName",
+        "principalNip",
+        "logoUrl",
+        "level",
+        "className",
+        "teacherName",
+        "teacherNip",
+        "semester",
+        "academicYear",
+        "themeAccent",
+        "colorMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Complete student profile including NIS/NISN, personal data, photo, and parent/guardian identity.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nis": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "nisn": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "gender": { "type": "string", "enum": ["L", "P"], "maxLength": 1 },
+        "birthPlace": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "birthDate": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "religion": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 60000 },
+        "status": { "type": "string", "enum": ["Aktif", "Pindah", "Lulus", "Nonaktif"], "maxLength": 20 },
+        "fatherName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "fatherJob": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "fatherPhone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "motherName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "motherJob": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "motherPhone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "guardianName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "guardianPhone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "parentAddress": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "nis", "nisn", "fullName", "gender", "birthPlace", "birthDate",
+        "religion", "address", "phone", "photoUrl", "status",
+        "fatherName", "fatherJob", "fatherPhone", "motherName", "motherJob", "motherPhone",
+        "guardianName", "guardianPhone", "parentAddress", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "Attendance Record",
+      "description": "Daily attendance entry per student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "month": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"], "maxLength": 10 },
+        "academicYear": { "type": "string", "minLength": 9, "maxLength": 9, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "status": { "type": "string", "enum": ["Hadir", "Sakit", "Izin", "Alpa"], "maxLength": 10 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "date", "month", "semester", "academicYear", "status", "note", "createdAt", "updatedAt"]
+    },
+    "DevelopmentNote": {
+      "title": "Development Note",
+      "description": "Academic, behavioral, and personal growth observation notes per student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "category": { "type": "string", "enum": ["Akademik", "Perilaku", "Sosial", "Emosional", "Kehadiran", "Lainnya"], "maxLength": 20 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "followUp": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"], "maxLength": 10 },
+        "academicYear": { "type": "string", "minLength": 9, "maxLength": 9, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "date", "category", "title", "description", "followUp", "semester", "academicYear", "createdAt", "updatedAt"]
+    },
+    "ViolationRecord": {
+      "title": "Violation & Coaching Record",
+      "description": "Disciplinary incident and coaching follow-up log per student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "violationType": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "severity": { "type": "string", "enum": ["Ringan", "Sedang", "Berat"], "maxLength": 15 },
+        "points": { "type": "number", "description": "Violation points between 0 and 100." },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "coachingAction": { "type": "string", "minLength": 0, "maxLength": 800 },
+        "parentNotified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Baru", "Dalam Pembinaan", "Selesai"], "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"], "maxLength": 10 },
+        "academicYear": { "type": "string", "minLength": 9, "maxLength": 9, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "date", "violationType", "severity", "points", "description", "coachingAction", "parentNotified", "status", "semester", "academicYear", "createdAt", "updatedAt"]
+    },
+    "AchievementRecord": {
+      "title": "Achievement Record",
+      "description": "Academic and non-academic achievements per student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "category": { "type": "string", "enum": ["Akademik", "Nonakademik"], "maxLength": 20 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "level": { "type": "string", "enum": ["Sekolah", "Kecamatan", "Kabupaten/Kota", "Provinsi", "Nasional", "Internasional"], "maxLength": 30 },
+        "rank": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "organizer": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 800 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"], "maxLength": 10 },
+        "academicYear": { "type": "string", "minLength": 9, "maxLength": 9, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "date", "category", "title", "level", "rank", "organizer", "description", "semester", "academicYear", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Customizable school subject for grades and weekly class schedule.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teacherName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "kkm": { "type": "number", "description": "Minimum passing score (0-100)." },
+        "category": { "type": "string", "enum": ["Wajib", "Muatan Lokal", "Pilihan", "Kejuruan"], "maxLength": 20 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "teacherName", "kkm", "category", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "GradeRecord": {
+      "title": "Grade Record",
+      "description": "Student subject grade recap for a semester and academic year.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"], "maxLength": 10 },
+        "academicYear": { "type": "string", "minLength": 9, "maxLength": 9, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "dailyAvg": { "type": "number" },
+        "assignmentAvg": { "type": "number" },
+        "midterm": { "type": "number" },
+        "finalExam": { "type": "number" },
+        "practical": { "type": "number" },
+        "finalScore": { "type": "number" },
+        "predicate": { "type": "string", "enum": ["A", "B", "C", "D"], "maxLength": 2 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentId", "subjectId", "semester", "academicYear", "dailyAvg", "assignmentAvg", "midterm", "finalExam", "practical", "finalScore", "predicate", "description", "createdAt", "updatedAt"]
+    },
+    "ScheduleSlot": {
+      "title": "Schedule Slot",
+      "description": "Weekly class timetable slot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "day": { "type": "string", "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"], "maxLength": 10 },
+        "periodNumber": { "type": "number" },
+        "startTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "endTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "subjectId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "teacherName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "room": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "isBreak": { "type": "boolean" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "day", "periodNumber", "startTime", "endTime", "subjectId", "subjectName", "teacherName", "room", "isBreak", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Root workspace document scoped to each authenticated homeroom teacher."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "School identity, class profile, logo, academic year, and theme settings."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student roster including NIS/NISN, biodata, photo, and parent/guardian PII."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed by YYYY-MM-DD_studentId."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/DevelopmentNote" },
+      "description": "Academic and behavioral student development notes."
+    },
+    "/users/{userId}/violations/{violationId}": {
+      "schema": { "$ref": "#/entities/ViolationRecord" },
+      "description": "Student disciplinary violations and coaching follow-ups."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementRecord" },
+      "description": "Academic and non-academic student achievements."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Customizable subjects and KKM passing thresholds."
+    },
+    "/users/{userId}/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Student grade records per subject and semester."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleSlot" },
+      "description": "Weekly class lesson timetable slots."
+    }
+  }
+}
